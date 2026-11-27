@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Meet your neighbors, find local events, and make good things happen." />
+    <meta name="theme-color" content="#f7f8f4" />
+    <title>Common Ground — Your neighborhood, together</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="Common Ground home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 4.5c-5.3 0-9.5 4.2-9.5 9.4 0 7.1 9.5 13.6 9.5 13.6s9.5-6.5 9.5-13.6c0-5.2-4.2-9.4-9.5-9.4Z" fill="currentColor"/><circle cx="16" cy="14" r="3.5" fill="#F7F8F4"/></svg></span>
+          <span>common<span class="brand-light">ground</span></span>
+        </a>
+        <label class="search-box">
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><circle cx="8.8" cy="8.8" r="5.8" stroke="currentColor" stroke-width="1.7"/><path d="m13.2 13.2 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <input id="site-search" type="search" placeholder="Search nearby events..." aria-label="Search nearby events" />
+          <kbd>Ctrl K</kbd>
+        </label>
+        <div class="topbar-actions">
+          <button class="icon-button notification-button" type="button" aria-label="Notifications"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="notification-dot"></span></button>
+          <button class="profile-button" type="button" aria-label="Open Maya's profile"><span class="avatar avatar-maya">M</span><span class="profile-name">Maya</span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </header>
+
+      <div class="page-layout">
+        <aside class="sidebar" aria-label="Main navigation">
+          <div class="neighborhood-switcher">
+            <span class="neighborhood-icon">⌂</span>
+            <span class="neighborhood-copy"><span class="eyebrow">YOUR NEIGHBORHOOD</span><strong>Maplewood</strong></span>
+            <svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <p class="nav-label">YOUR SPACE</p>
+          <nav class="main-nav">
+            <a class="nav-link is-active" href="#home" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span></a>
+            <a class="nav-link" href="#events"><span class="nav-icon" aria-hidden="true">▦</span><span>Events</span><span class="nav-count">4</span></a>
+            <a class="nav-link" href="#groups"><span class="nav-icon" aria-hidden="true">♧</span><span>Groups</span></a>
+            <a class="nav-link" href="#neighbors"><span class="nav-icon" aria-hidden="true">♙</span><span>Neighbors</span></a>
+            <a class="nav-link" href="#bulletin"><span class="nav-icon" aria-hidden="true">▤</span><span>Bulletin board</span></a>
+          </nav>
+          <div class="sidebar-divider"></div>
+          <div class="sidebar-section-heading"><p class="nav-label">YOUR GROUPS</p><button class="text-icon-button" id="create-group" type="button" aria-label="Add a group">+</button></div>
+          <a class="group-link" href="#groups"><span class="group-dot dot-garden">✿</span><span>Maplewood Gardeners</span></a>
+          <a class="group-link" href="#groups"><span class="group-dot dot-walk">↗</span><span>Saturday Strollers</span></a>
+          <a class="group-link" href="#groups"><span class="group-dot dot-book">▤</span><span>Little Free Library</span></a>
+          <div class="sidebar-card">
+            <div class="sidebar-card-icon">✦</div><strong>Good things grow here.</strong>
+            <p>Invite a neighbor and help make Maplewood even better.</p>
+            <button class="invite-button" type="button">Invite a neighbor <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="sidebar-footer"><a href="#about">About</a><span>·</span><a href="#guidelines">Community guidelines</a></div>
+        </aside>
+
+        <main class="main-content" id="home">
+          <section class="welcome-row">
+            <div>
+              <p class="date-line"><span class="sun-icon" aria-hidden="true">☀</span> <span id="today-date"></span></p>
+              <h1><span id="greeting">Good morning</span>, Maya <span aria-hidden="true">☀</span></h1>
+              <p class="welcome-subtitle">A little closer to home. See what’s happening around you.</p>
+            </div>
+            <button class="primary-button" id="create-post" type="button"><span aria-hidden="true">+</span> Share something</button>
+          </section>
+
+          <section class="hero-card" aria-label="Maplewood neighborhood">
+            <div class="hero-copy">
+              <span class="hero-kicker"><span class="hero-kicker-dot"></span> YOUR NEIGHBORHOOD, TOGETHER</span>
+              <h2>Small moments.<br />Stronger community.</h2>
+              <p>There’s always something good happening just around the corner.</p>
+              <a class="hero-link" href="#events">Explore what’s happening <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="sun-shape"></div><div class="hill hill-back"></div><div class="hill hill-front"></div>
+              <div class="house house-one"><span></span></div><div class="house house-two"><span></span></div>
+              <div class="tree tree-one"><i></i></div><div class="tree tree-two"><i></i></div><div class="tree tree-three"><i></i></div>
+              <div class="person person-one"></div><div class="person person-two"></div><div class="path"></div>
+            </div>
+            <div class="hero-location"><span aria-hidden="true">⌖</span> Maplewood · Est. 1924</div>
+          </section>
+
+          <section class="stats-row" aria-label="Community at a glance">
+            <div class="stat-item"><span class="stat-icon stat-people" aria-hidden="true">♧</span><span><strong>1,248</strong><small>neighbors nearby</small></span></div>
+            <div class="stat-item"><span class="stat-icon stat-events" aria-hidden="true">▦</span><span><strong>12</strong><small>events this month</small></span></div>
+            <div class="stat-item"><span class="stat-icon stat-groups" aria-hidden="true">✿</span><span><strong>18</strong><small>local groups</small></span></div>
+            <div class="stat-note"><span class="live-dot"></span> <strong>Feeling neighborly?</strong> There are 3 events this week</div>
+          </section>
+
+          <div class="content-grid">
+            <div class="primary-column">
+              <section class="section-block" id="events">
+                <div class="section-heading">
+                  <div><p class="section-kicker">MAKE A LITTLE TIME</p><h2>Coming up nearby <span class="heading-sparkle" aria-hidden="true">✳</span></h2></div>
+                  <a class="subtle-link" href="#events">All events <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="filter-row" role="group" aria-label="Filter events">
+                  <button class="filter-chip is-selected" type="button" data-filter="all" aria-pressed="true">All events</button>
+                  <button class="filter-chip" type="button" data-filter="community" aria-pressed="false">Community</button>
+                  <button class="filter-chip" type="button" data-filter="outdoors" aria-pressed="false">Outdoors</button>
+                  <button class="filter-chip" type="button" data-filter="family" aria-pressed="false">Family friendly</button>
+                </div>
+                <div class="event-list">
+                  <article class="event-card" data-category="outdoors community" data-searchable="maplewood spring garden day planting gardening">
+                    <div class="event-date" data-day-offset="2"><span class="event-month"></span><strong class="event-day"></strong><small class="event-weekday"></small></div>
+                    <div class="event-details">
+                      <div class="event-meta"><span class="event-tag tag-outdoors">OUTDOORS</span><span>9:00 AM – 12:00 PM</span></div>
+                      <h3>Maplewood Spring Garden Day</h3><p><span aria-hidden="true">⌖</span> Maplewood Community Garden <span class="meta-separator">·</span> 0.3 mi</p>
+                      <div class="event-attendees"><div class="avatar-stack"><span class="mini-avatar avatar-lilac">J</span><span class="mini-avatar avatar-peach">A</span><span class="mini-avatar avatar-green">R</span></div><span><strong>18 neighbors</strong> are going</span></div>
+                    </div>
+                    <button class="rsvp-button" type="button" aria-pressed="false">I'm interested</button>
+                  </article>
+                  <article class="event-card" data-category="community family" data-searchable="front porch coffee hello neighbors">
+                    <div class="event-date" data-day-offset="8"><span class="event-month"></span><strong class="event-day"></strong><small class="event-weekday"></small></div>
+                    <div class="event-details">
+                      <div class="event-meta"><span class="event-tag tag-community">NEIGHBORHOOD</span><span>10:30 AM – 11:30 AM</span></div>
+                      <h3>Front Porch Coffee &amp; Hello</h3><p><span aria-hidden="true">⌖</span> Juniper Street Parklet <span class="meta-separator">·</span> 0.5 mi</p>
+                      <div class="event-attendees"><div class="avatar-stack"><span class="mini-avatar avatar-blue">S</span><span class="mini-avatar avatar-yellow">M</span><span class="mini-avatar avatar-rose">T</span></div><span><strong>9 neighbors</strong> are going</span></div>
+                    </div>
+                    <button class="rsvp-button" type="button" aria-pressed="false">I'm interested</button>
+                  </article>
+                  <article class="event-card" data-category="outdoors family" data-searchable="little free library storytime kids reading">
+                    <div class="event-date" data-day-offset="12"><span class="event-month"></span><strong class="event-day"></strong><small class="event-weekday"></small></div>
+                    <div class="event-details">
+                      <div class="event-meta"><span class="event-tag tag-family">FAMILY</span><span>3:30 PM – 4:30 PM</span></div>
+                      <h3>Little Free Library Storytime</h3><p><span aria-hidden="true">⌖</span> Oak &amp; 3rd Street Library <span class="meta-separator">·</span> 0.8 mi</p>
+                      <div class="event-attendees"><div class="avatar-stack"><span class="mini-avatar avatar-green">N</span><span class="mini-avatar avatar-lilac">L</span></div><span><strong>7 neighbors</strong> are going</span></div>
+                    </div>
+                    <button class="rsvp-button" type="button" aria-pressed="false">I'm interested</button>
+                  </article>
+                  <p class="empty-state" id="events-empty" hidden>No nearby events match that search yet.</p>
+                </div>
+              </section>
+
+              <section class="section-block activity-section" id="bulletin">
+                <div class="section-heading">
+                  <div><p class="section-kicker">A NOTE FROM THE NEIGHBORHOOD</p><h2>On the bulletin board <span class="heading-sparkle" aria-hidden="true">✳</span></h2></div>
+                  <a class="subtle-link" href="#bulletin">See all <span aria-hidden="true">→</span></a>
+                </div>
+                <article class="post-card">
+                  <div class="post-author"><span class="avatar avatar-ella">E</span><div><strong>Ella Chen</strong><span>Maplewood Gardeners <span class="verified-mark">✦</span></span></div><span class="post-time">2 hours ago</span></div>
+                  <p class="post-copy">Our little community garden is waking up! 🌱 We have extra seedlings for anyone who wants to start a small garden at home. Come say hi this Saturday — no gardening experience needed, just bring yourself!</p>
+                  <div class="post-image" role="img" aria-label="Illustration of flowers growing in a community garden">
+                    <div class="garden-sun"></div><div class="garden-hill"></div><span class="flower flower-a">✿</span><span class="flower flower-b">✿</span><span class="flower flower-c">✿</span><span class="flower flower-d">✿</span><span class="garden-quote">A little green<br />goes a long way.</span>
+                  </div>
+                  <div class="post-actions">
+                    <button class="post-action like-button" type="button" aria-pressed="false"><span aria-hidden="true">♡</span><span class="like-count">12</span> Likes</button>
+                    <button class="post-action comment-button" type="button"><span aria-hidden="true">◯</span>4 Comments</button>
+                    <button class="post-action share-button" type="button"><span aria-hidden="true">↗</span>Share</button>
+                  </div>
+                </article>
+              </section>
+            </div>
+
+            <aside class="right-column" aria-label="More from your neighborhood">
+              <section class="side-card neighborhood-card" id="neighbors">
+                <div class="side-card-heading"><h2>Little things, together</h2><span aria-hidden="true">✦</span></div>
+                <p>Neighbors make this place feel like home.</p>
+                <div class="neighbor-row"><div class="avatar-stack large-stack"><span class="mini-avatar avatar-lilac">J</span><span class="mini-avatar avatar-peach">A</span><span class="mini-avatar avatar-green">R</span><span class="mini-avatar avatar-blue">S</span><span class="mini-avatar avatar-yellow">M</span></div><span><strong>24 neighbors</strong><br />joined this week</span></div>
+                <button class="outline-button" type="button" id="meet-neighbors">Meet your neighbors <span aria-hidden="true">→</span></button>
+              </section>
+              <section class="side-card groups-card" id="groups">
+                <div class="side-card-heading"><h2>Find your people</h2><a href="#groups" aria-label="See all groups">→</a></div>
+                <p class="side-card-subtitle">A few groups you might like</p>
+                <div class="suggested-group"><span class="suggested-group-icon icon-potluck">♨</span><span class="suggested-group-copy"><strong>Maplewood Potluck Club</strong><small>Food &amp; drink <b>·</b> 86 members</small></span><button class="join-button" type="button" aria-pressed="false">Join</button></div>
+                <div class="suggested-group"><span class="suggested-group-icon icon-walk">↗</span><span class="suggested-group-copy"><strong>Saturday Strollers</strong><small>Outdoors <b>·</b> 42 members</small></span><button class="join-button is-joined" type="button" aria-pressed="true">Joined</button></div>
+                <div class="suggested-group"><span class="suggested-group-icon icon-books">▤</span><span class="suggested-group-copy"><strong>Little Free Library</strong><small>Books &amp; learning <b>·</b> 31 members</small></span><button class="join-button" type="button" aria-pressed="false">Join</button></div>
+                <a class="browse-groups-link" href="#groups">Browse all groups <span aria-hidden="true">→</span></a>
+              </section>
+              <section class="kindness-card">
+                <span class="kindness-icon" aria-hidden="true">✿</span><p class="kindness-label">A LITTLE NEIGHBORLY WISDOM</p>
+                <blockquote>“The best way to find yourself is to lose yourself in the service of others.”</blockquote>
+                <span class="kindness-credit">— Mahatma Gandhi</span>
+              </section>
+            </aside>
+          </div>
+          <footer class="mobile-footer"><a href="#about">About Common Ground</a><span>Made for neighbors, with care.</span></footer>
+        </main>
+      </div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </body>
+</html>
